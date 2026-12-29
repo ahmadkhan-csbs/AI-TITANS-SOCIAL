@@ -149,3 +149,9 @@ Version 2 me Video Demo add hoga.`
     });
 
 }
+
+document.querySelectorAll(".pricing .primary-btn, .cta .primary-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+        window.location.href = "login.html";
+    });
+});
