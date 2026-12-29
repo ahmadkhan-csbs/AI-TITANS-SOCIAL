@@ -32,7 +32,7 @@ const heroTitle = document.querySelector(".hero h2");
 
 if (heroTitle && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
 
-    const text = "Create Once.\nPublish Everywhere.";
+    const text = "Create Once.\nPlan Your Posts.";
     let index = 0;
 
     heroTitle.innerHTML = "";
@@ -104,23 +104,10 @@ if (heroStart) {
 
 }
 
-// Watch Demo
-
-if (watchDemo) {
-
-    watchDemo.addEventListener("click", () => {
-
-        alert(
-`🚀 AI TITANS SOCIAL
-
-Demo Coming Soon!
-
-Version 2 me Video Demo add hoga.`
-        );
-
-    });
-
-}
+// The preview is available without signing in.
+watchDemo?.addEventListener("click", () => {
+    window.location.href = "assets/dashboard.png";
+});
 
 document.querySelectorAll(".pricing .primary-btn, .cta .primary-btn").forEach((button) => {
     button.addEventListener("click", () => {
