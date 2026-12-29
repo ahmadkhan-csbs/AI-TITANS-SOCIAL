@@ -247,7 +247,12 @@ console.log("AI TITANS SOCIAL Dashboard Loaded 🚀");
 // ===============================
 
 // LocalStorage se email uthao
-const userEmail = localStorage.getItem("userEmail");
+let userEmail;
+try {
+    userEmail = localStorage.getItem("userEmail");
+} catch {
+    // Keep the generic welcome when storage is disabled.
+}
 
 // Welcome text wala element
 const welcomeText = document.querySelector(".welcome-text");
@@ -263,9 +268,7 @@ if (userEmail && welcomeText) {
         userName.charAt(0).toUpperCase() +
         userName.slice(1);
 
-    welcomeText.innerHTML = `
-        Welcome back, ${finalName} 👋
-    `;
+    welcomeText.textContent = `Welcome back, ${finalName} 👋`;
 
 }    
 
@@ -284,7 +287,12 @@ if (logoutBtn) {
 
         if (confirmLogout) {
 
-            localStorage.removeItem("userEmail");
+            try {
+                localStorage.removeItem("userEmail");
+            } catch {
+                alert("This browser blocked clearing your saved email. Check site storage.");
+                return;
+            }
 
             window.location.href = "login.html";
 
