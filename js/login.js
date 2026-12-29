@@ -76,7 +76,12 @@ loginForm.addEventListener("submit", function(event){
     // Save User
     // -----------------------------
 
-    localStorage.setItem("userEmail", emailValue);
+    try {
+        localStorage.setItem("userEmail", emailValue);
+    } catch {
+        errorMessage.innerText = "Demo login needs browser storage. Enable site storage and retry.";
+        return;
+    }
 
     // Success
 
