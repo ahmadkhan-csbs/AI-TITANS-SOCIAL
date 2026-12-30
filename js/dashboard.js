@@ -7,18 +7,26 @@
 // Active Sidebar Menu
 // -------------------------------
 
-const menuItems = document.querySelectorAll(".menu li");
+const destinations = {
+    Dashboard: ".topbar h1",
+    Scheduler: ".right-column .panel h3",
+    Analytics: ".left-column .panel h3"
+};
 
-menuItems.forEach(item => {
-
+document.querySelectorAll(".menu li:not(#logoutBtn)").forEach(item => {
+    const name = item.querySelector("span").textContent.trim();
+    enableShortcut(item, name);
     item.addEventListener("click", () => {
-
-        menuItems.forEach(i => i.classList.remove("active"));
-
+        if (name === "Inbox") return document.querySelector(".fa-envelope")?.click();
+        if (name === "AI Content") return document.querySelector(".hero-box button")?.click();
+        const target = destinations[name] && document.querySelector(destinations[name]);
+        if (!target) return alert(name + " is unavailable in this prototype.");
+        document.querySelector(".menu .active")?.classList.remove("active");
         item.classList.add("active");
-
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "center" });
     });
-
 });
 
 // -------------------------------
