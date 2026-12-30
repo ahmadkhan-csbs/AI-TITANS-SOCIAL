@@ -15,6 +15,12 @@ const password = document.getElementById("password");
 // Error Message
 const errorMessage = document.getElementById("errorMessage");
 
+document.getElementById("sampleEmail").addEventListener("click", () => {
+    email.value = "demo@example.com";
+    errorMessage.textContent = "";
+    password.focus();
+});
+
 // Form submit hone par
 loginForm.addEventListener("submit", function(event){
 
