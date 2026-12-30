@@ -272,32 +272,25 @@ console.log("AI TITANS SOCIAL Dashboard Loaded 🚀");
 // USER WELCOME
 // ===============================
 
-// LocalStorage se email uthao
-let userEmail;
-try {
-    userEmail = localStorage.getItem("userEmail");
-} catch {
-    // Keep the generic welcome when storage is disabled.
+function refreshWelcome() {
+    const welcomeText = document.querySelector(".welcome-text");
+    if (!welcomeText) return;
+    let name = "";
+    try {
+        const email = localStorage.getItem("userEmail");
+        name = email?.split("@")[0].trim() || "";
+    } catch {
+        // A cached page must not retain the previous visitor's name.
+    }
+    const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+    welcomeText.textContent = displayName ? `Welcome back, ${displayName} 👋` : "Welcome back 👋";
 }
 
-// Welcome text wala element
-const welcomeText = document.querySelector(".welcome-text");
-
-// Agar email mila
-if (userEmail && welcomeText) {
-
-    // Email ka username nikalo
-    const userName = userEmail.split("@")[0];
-
-    // First letter Capital
-    const finalName =
-        userName.charAt(0).toUpperCase() +
-        userName.slice(1);
-
-    welcomeText.textContent = `Welcome back, ${finalName} 👋`;
-
-}    
-
+refreshWelcome();
+window.addEventListener("pageshow", refreshWelcome);
+window.addEventListener("storage", event => {
+    if (event.key === "userEmail" || event.key === null) refreshWelcome();
+});
 
 // ===============================
 // Logout
