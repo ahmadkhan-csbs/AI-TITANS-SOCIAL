@@ -892,6 +892,23 @@ font-size:54px;
 
 @media(max-width:500px){
 
+.main-content,
+.content-grid > *,
+.stats > *{
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.panel-header,
+.activity-item{
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.chart-bars{
+    gap:4px;
+}
+
 .top-icons{
 
 gap:12px;
