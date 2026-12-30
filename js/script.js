@@ -7,6 +7,17 @@
 
 const navbar = document.querySelector(".navbar");
 
+function syncHeaderHeight() {
+    document.documentElement.style.setProperty("--nav-height", navbar.offsetHeight + "px");
+}
+
+syncHeaderHeight();
+if ("ResizeObserver" in window) {
+    new ResizeObserver(syncHeaderHeight).observe(navbar);
+} else {
+    window.addEventListener("resize", syncHeaderHeight);
+}
+
 window.addEventListener("scroll", () => {
 
     if (window.scrollY > 80) {
