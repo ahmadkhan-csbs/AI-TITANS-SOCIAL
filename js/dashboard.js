@@ -88,9 +88,11 @@ alert("📧 Inbox is empty");
 // Animated Counter
 // -------------------------------
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const counters=document.querySelectorAll(".card h2");
 
 counters.forEach(counter=>{
+    if (reduceMotion) return;
 
 let target=counter.innerText;
 
@@ -177,6 +179,7 @@ clearInterval(interval);
 const cards=document.querySelectorAll(".card");
 
 cards.forEach(card=>{
+    if (reduceMotion) return;
 
 card.addEventListener("mouseenter",()=>{
 
