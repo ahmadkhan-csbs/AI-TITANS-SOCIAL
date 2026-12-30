@@ -41,7 +41,20 @@ alert("🚀 AI Content Generator will be available soon!");
 // Notification Bell
 // -------------------------------
 
+function enableShortcut(element, label) {
+    if (!element) return;
+    element.setAttribute("role", "button");
+    element.setAttribute("aria-label", label);
+    element.tabIndex = 0;
+    element.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) element.click();
+    });
+}
+
 const bell = document.querySelector(".fa-bell");
+enableShortcut(bell, "Notifications");
 
 if(bell){
 
@@ -58,6 +71,8 @@ alert("🔔 No New Notifications");
 // -------------------------------
 
 const mail = document.querySelector(".fa-envelope");
+
+enableShortcut(mail, "Inbox");
 
 if(mail){
 
@@ -278,6 +293,8 @@ if (userEmail && welcomeText) {
 // ===============================
 
 const logoutBtn = document.getElementById("logoutBtn");
+
+enableShortcut(logoutBtn, "Log out");
 
 if (logoutBtn) {
 
