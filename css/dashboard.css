@@ -55,6 +55,7 @@ body{
     left:0;
     top:0;
     bottom:0;
+    overflow-y:auto;
 
 }
 
@@ -800,37 +801,45 @@ grid-template-columns:1fr;
 
 @media(max-width:900px){
 
-.sidebar{
+    .dashboard{
+        flex-direction:column;
+    }
 
-width:80px;
+    .sidebar{
+        position:static;
+        width:100%;
+        padding:12px;
+        border:0;
+    }
 
-padding:25px 10px;
+    .sidebar .logo{
+        display:none;
+    }
 
-}
+    .menu{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+        gap:4px;
+    }
 
-.logo h2{
+    .menu li{
+        justify-content:center;
+        margin:0;
+        min-height:44px;
+        padding:8px 4px;
+        gap:6px;
+        font-size:14px;
+    }
 
-font-size:18px;
+    .menu li:focus-visible{
+        outline:2px solid #93c5fd;
+        outline-offset:2px;
+    }
 
-}
-
-.menu li{
-
-justify-content:center;
-
-}
-
-.menu li span{
-
-display:none;
-
-}
-
-.main-content{
-
-margin-left:80px;
-
-}
+    .main-content{
+        margin-left:0;
+        min-width:0;
+    }
 
 .topbar{
 
