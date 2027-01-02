@@ -21,3 +21,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open <http://127.0.0.1:8000/>. No build step is required.
+
+## Check homepage motion
+
+In a Python environment with Playwright and Chromium installed, run `python -B -m unittest discover -s tests -v`. Set `CHROMIUM_PATH` to the path of a system Chromium executable if needed. The tests use local assets and cover the default heading, reduced motion at load and a preference change while the heading is animating.
