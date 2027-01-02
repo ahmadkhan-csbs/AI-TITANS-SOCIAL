@@ -1463,5 +1463,22 @@ transition:all .35s ease;
 }
 
 /* ===========================
-   END
+   REDUCED MOTION
 =========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    button:hover, button:active, .logo:hover, .logos span:hover,
+    .card:hover, .card:hover i, .card:hover::after, .price-card:hover,
+    footer .social a:hover {
+        transform: none !important;
+    }
+}

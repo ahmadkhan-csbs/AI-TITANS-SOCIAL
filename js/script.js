@@ -41,34 +41,26 @@ window.addEventListener("scroll", () => {
 
 const heroTitle = document.querySelector(".hero h2");
 
-if (heroTitle && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 
-    const text = "Create Once.\nPlan Your Posts.";
+if (heroTitle && !motion?.matches) {
+    const original = [...heroTitle.childNodes];
+    const text = heroTitle.innerText.trim();
+    heroTitle.replaceChildren();
     let index = 0;
 
-    heroTitle.innerHTML = "";
-
-    function typeText(){
-
-        if(index < text.length){
-
-            if(text[index] === "\n"){
-                heroTitle.innerHTML += "<br>";
-            }else{
-                heroTitle.innerHTML += text[index];
-            }
-
-            index++;
-            setTimeout(typeText,60);
-
+    function typeText() {
+        if (motion?.matches || index >= text.length) {
+            heroTitle.replaceChildren(...original);
+            return;
         }
-
+        const character = text[index++];
+        heroTitle.append(character === "\n" ? document.createElement("br") : character);
+        setTimeout(typeText, 60);
     }
 
     typeText();
-
 }
-
 
 // ===============================
 // Navigation Buttons
